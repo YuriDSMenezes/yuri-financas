@@ -1,0 +1,19 @@
+# Render blueprint for the Node API (ADR-002). The front-end is on Vercel.
+# Create the service via Render → "New +" → "Blueprint" pointing at this repo,
+# then fill the three secret env vars in the dashboard.
+services:
+  - type: web
+    name: pft-api
+    runtime: node
+    plan: free
+    rootDir: .
+    buildCommand: npm install
+    startCommand: npm start -w @pft/api
+    healthCheckPath: /health
+    envVars:
+      - key: SUPABASE_JWT_SECRET
+        sync: false
+      - key: DATABASE_URL
+        sync: false
+      - key: ALLOWED_ORIGINS
+        sync: false
