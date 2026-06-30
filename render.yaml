@@ -17,3 +17,22 @@ services:
         sync: false
       - key: ALLOWED_ORIGINS
         sync: false
+
+  # React SPA served as a static site (alternative to Vercel; same GitHub link).
+  - type: web
+    runtime: static
+    name: pft-web
+    rootDir: .
+    buildCommand: npm install && npm run build -w @pft/web
+    staticPublishPath: apps/web/dist
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
+    envVars:
+      - key: VITE_SUPABASE_URL
+        sync: false
+      - key: VITE_SUPABASE_ANON_KEY
+        sync: false
+      - key: VITE_API_BASE_URL
+        sync: false

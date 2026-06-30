@@ -32,7 +32,27 @@ gh repo create yuri-financas --private --source=. --push
 
 > Render free services sleep after ~15 min idle; the first request after that is slow (cold start).
 
-## 3. Deploy the SPA on Vercel
+## 3. Deploy the SPA
+
+### Option A — Render Static Site (recommended; GitHub already linked)
+
+1. Render → **New +** → **Static Site** → pick `yuri-financas`.
+2. Settings:
+   - **Root Directory**: _(leave blank — repo root)_
+   - **Build Command**: `npm install && npm run build -w @pft/web`
+   - **Publish Directory**: `apps/web/dist`
+3. **Environment** → add `VITE_SUPABASE_URL`, `VITE_SUPABASE_ANON_KEY`,
+   `VITE_API_BASE_URL` (the Render API URL).
+4. After it deploys → **Settings → Redirects/Rewrites** → Add rule:
+   Source `/*`, Destination `/index.html`, Action **Rewrite** (SPA routing).
+5. Note the URL, e.g. `https://pft-web.onrender.com`.
+
+(The `render.yaml` blueprint also defines `pft-web`, so a Blueprint sync creates
+it automatically — just fill the three `VITE_` vars.)
+
+### Option B — Vercel
+
+(Other free hosts that link to GitHub work the same way: Netlify, Cloudflare Pages.)
 
 1. [vercel.com](https://vercel.com) → sign in with GitHub → **Add New… → Project** → import `yuri-financas`.
 2. Vercel reads `vercel.json` (build from the workspace, output `apps/web/dist`, SPA rewrites). Leave defaults.
